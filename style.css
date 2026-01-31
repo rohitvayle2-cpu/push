@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+body {
+    min-height: max(884px, 100dvh);
+    -webkit-tap-highlight-color: transparent;
+    overflow: hidden;
+    /* Prevent scrolling when simulating mobile app */
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined.fill-icon {
+    font-variation-settings: 'FILL' 1;
+}
+
+button {
+    touch-action: manipulation;
+    /* Prevent double-tap zoom on buttons */
+}
+
+#strobe-slider-area {
+    touch-action: none;
+    /* Prevent scrolling when interacting with slider */
+}
+
+/* Glow Effects */
+.glow-active {
+    box-shadow: 0 0 30px 5px rgba(19, 127, 236, 0.4);
+}
+
+/* Vertical Slider (Strobe) */
+.vertical-slider {
+    appearance: none;
+    width: 8px;
+    height: 100%;
+    background: #3b4754;
+    outline: none;
+    border-radius: 4px;
+    writing-mode: bt-lr;
+    /* Bottom to top */
+    -webkit-appearance: slider-vertical;
+}
+
+/* Screen Flash Overlay */
+#flash-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: opacity 0.1s ease;
+}
+
+.screen-torch-on {
+    opacity: 1 !important;
+}
+
+/* View switching */
+.view-section {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.view-section.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

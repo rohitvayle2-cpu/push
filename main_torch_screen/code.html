@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Main Torch Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        .glow-active {
+            box-shadow: 0 0 30px 5px rgba(19, 127, 236, 0.4);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary/30">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-[430px] mx-auto shadow-2xl">
+<!-- Top App Bar -->
+<header class="flex items-center justify-between p-6 pt-12">
+<button class="p-2 text-slate-400">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-sm font-semibold tracking-widest uppercase text-slate-500">Torch</h1>
+<button class="p-2 text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Status Area -->
+<main class="flex-1 flex flex-col items-center justify-center gap-12 px-6">
+<div class="text-center">
+<h2 class="text-3xl font-bold tracking-tight text-white mb-2">Flashlight On</h2>
+<p class="text-primary font-medium">Battery 84%</p>
+</div>
+<!-- Central Power Button -->
+<div class="relative group">
+<!-- Glowing Outer Ring (Active State) -->
+<div class="absolute inset-0 rounded-full bg-primary/20 blur-2xl scale-110"></div>
+<button class="relative w-64 h-64 rounded-full bg-slate-900 border-8 border-primary flex items-center justify-center shadow-2xl active:scale-95 transition-transform">
+<!-- Inner Surface -->
+<div class="absolute inset-4 rounded-full bg-gradient-to-br from-slate-800 to-slate-900 shadow-inner flex items-center justify-center">
+<span class="material-symbols-outlined text-7xl text-primary fill-icon">power_settings_new</span>
+</div>
+</button>
+</div>
+<!-- Quick Modes -->
+<div class="flex gap-4 mt-8">
+<button class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 border border-slate-700">
+<span class="material-symbols-outlined">flash_off</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 border border-slate-700">
+<span class="material-symbols-outlined">sos</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 border border-slate-700">
+<span class="material-symbols-outlined">timer</span>
+</button>
+</div>
+</main>
+<!-- Bottom Controls -->
+<footer class="p-8 bg-background-dark/80 backdrop-blur-xl border-t border-slate-800/50">
+<div class="space-y-6">
+<!-- Brightness Slider -->
+<div class="space-y-4">
+<div class="flex justify-between items-center text-sm font-medium">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-lg">light_mode</span>
+<span>Brightness</span>
+</div>
+<span class="text-white">75%</span>
+</div>
+<div class="relative flex h-6 w-full items-center">
+<div class="h-2 w-full rounded-full bg-slate-800">
+<div class="h-full w-[75%] rounded-full bg-primary"></div>
+</div>
+<div class="absolute left-[75%] -translate-x-1/2 h-6 w-6 rounded-full bg-white border-4 border-primary shadow-lg"></div>
+</div>
+</div>
+<!-- Navigation Bar -->
+<nav class="flex justify-around items-center pt-4">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-icon">flashlight_on</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Light</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">palette</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Color</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Usage</span>
+</a>
+</nav>
+</div>
+</footer>
+</div>
+</body></html>
